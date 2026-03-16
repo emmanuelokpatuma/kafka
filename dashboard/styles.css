@@ -1,0 +1,217 @@
+:root {
+  --bg: #09111a;
+  --panel: rgba(12, 26, 38, 0.76);
+  --panel-border: rgba(111, 204, 196, 0.26);
+  --text: #e8f0f3;
+  --muted: #95a8b5;
+  --accent: #00b38f;
+  --danger: #df5f4d;
+  --warning: #e7a93a;
+  --pending: #58a6ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 10% 20%, #123245 0%, transparent 35%),
+              radial-gradient(circle at 85% 12%, #4b3211 0%, transparent 30%),
+              linear-gradient(160deg, #060b12 0%, #0e1a27 100%);
+  overflow-x: hidden;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(40px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.orb-a {
+  width: 320px;
+  height: 320px;
+  top: -80px;
+  left: -60px;
+  background: #00c39a;
+}
+
+.orb-b {
+  width: 280px;
+  height: 280px;
+  right: -30px;
+  bottom: -40px;
+  background: #d1842b;
+}
+
+.container {
+  width: min(1100px, 94vw);
+  margin: 28px auto;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+  animation: fade-slide .6s ease;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.hero h1 {
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.hero p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+button {
+  border: 0;
+  background: linear-gradient(120deg, #00b38f, #009d8f);
+  color: #021313;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 14px;
+  animation: fade-slide .7s ease;
+}
+
+.summary {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.links a {
+  color: #8ec2ff;
+  text-decoration: none;
+  border: 1px solid rgba(142, 194, 255, 0.3);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.84rem;
+}
+
+.checkout-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.checkout-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.checkout-form input,
+.checkout-form select {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(7, 16, 24, 0.65);
+  color: var(--text);
+  padding: 9px 10px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.result {
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(4, 10, 16, 0.75);
+  padding: 10px;
+  white-space: pre-wrap;
+  font-size: 0.8rem;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.pill {
+  font-family: "IBM Plex Mono", monospace;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 120px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.92rem;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.badge {
+  font-family: "IBM Plex Mono", monospace;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+}
+
+.badge.SETTLED { background: rgba(0, 179, 143, 0.2); color: #52e6c6; }
+.badge.FAILED { background: rgba(223, 95, 77, 0.2); color: #ff9f94; }
+.badge.PENDING { background: rgba(88, 166, 255, 0.2); color: #8ec2ff; }
+.badge.ORPHANED { background: rgba(231, 169, 58, 0.2); color: #ffd68e; }
+
+@media (max-width: 720px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@keyframes fade-slide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "kafka-admin",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "admin.js",
+  "scripts": {
+    "start": "node admin.js"
+  },
+  "dependencies": {
+    "kafkajs": "^2.2.4"
+  }
+}

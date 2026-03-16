@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Reconciliation Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <main class="container">
+    <header class="hero">
+      <h1>Payment Reconciliation Console</h1>
+      <p>Simulate checkout events and observe Kafka-driven reconciliation in real time.</p>
+      <div class="hero-actions">
+        <button id="refreshBtn">Refresh Now</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Service Endpoints</h2>
+        <div class="links">
+          <a href="http://localhost:3000" target="_blank" rel="noopener">Storefront Client :3000</a>
+          <a href="http://localhost:8000/health" target="_blank" rel="noopener">Payment Service :8000</a>
+          <a href="http://localhost:8081/api/webhooks/payments" target="_blank" rel="noopener">Webhook API :8081</a>
+          <a href="http://localhost:8082/api/reconciliation/summary" target="_blank" rel="noopener">Reconciliation API :8082</a>
+          <a href="http://localhost:8089" target="_blank" rel="noopener">Kafka UI :8089</a>
+          <a href="http://localhost:5601" target="_blank" rel="noopener">Kibana :5601</a>
+          <a href="http://localhost:9200" target="_blank" rel="noopener">Elasticsearch :9200</a>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h2>Checkout Simulator (eCommerce UI)</h2>
+        <form id="checkoutForm" class="checkout-form">
+          <label>Provider
+            <select name="provider">
+              <option value="STRIPE">STRIPE</option>
+              <option value="PAYPAL">PAYPAL</option>
+            </select>
+          </label>
+          <label>Order ID
+            <input name="orderId" value="order-10001" required />
+          </label>
+          <label>Transaction ID
+            <input name="transactionId" value="txn_10001" required />
+          </label>
+          <label>Provider Event ID
+            <input name="providerEventId" value="evt_ui_10001" required />
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="SUCCEEDED">SUCCEEDED</option>
+              <option value="FAILED">FAILED</option>
+              <option value="REFUNDED">REFUNDED</option>
+            </select>
+          </label>
+          <label>Currency
+            <input name="currency" value="USD" required />
+          </label>
+          <label>Amount (cents)
+            <input name="amount" value="1499" type="number" min="1" required />
+          </label>
+          <div class="form-actions">
+            <button type="submit" id="submitBtn">Send Checkout Event</button>
+          </div>
+        </form>
+        <pre id="checkoutResult" class="result">Submit a checkout event to publish into Kafka.</pre>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Decision Summary</h2>
+        <div id="summary" class="summary"></div>
+      </article>
+
+      <article class="card wide">
+        <h2>Latest Audit Trail</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Order</th>
+                <th>Txn</th>
+                <th>Decision</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="auditRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
